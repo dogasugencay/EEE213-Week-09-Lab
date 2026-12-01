@@ -15,9 +15,21 @@
 <h1>Numerical problem</h1>
 <p class="status">Placeholder &ndash; in progress</p>
 <h2>Solar-cell maximum power point (Newton's method)</h2>
+<h3>Governing equation</h3>
+<p>Single-diode model of the cell current:</p>
+<p>I(V) = I<sub>L</sub> &minus; I<sub>0</sub> [exp(V / (n V<sub>T</sub>)) &minus; 1], with V<sub>T</sub> = k<sub>B</sub>T / q</p>
+<p>Output power P(V) = V &middot; I(V). The maximum power point is where dP/dV = 0:</p>
+<p>f(V) = I<sub>L</sub> &minus; I<sub>0</sub> [exp(V / (n V<sub>T</sub>)) &minus; 1] &minus; (I<sub>0</sub> V / (n V<sub>T</sub>)) exp(V / (n V<sub>T</sub>)) = 0 &nbsp;[A]</p>
+<p>Newton's method: V<sub>m+1</sub> = V<sub>m</sub> &minus; f(V<sub>m</sub>) / f&prime;(V<sub>m</sub>)</p>
+<ul>
+<li>V: cell voltage (V); I: cell current (A); P: power (W)</li>
+<li>I<sub>L</sub>: light-generated current (A); I<sub>0</sub>: diode saturation current (A)</li>
+<li>n: diode ideality factor (dimensionless); V<sub>T</sub>: thermal voltage (V)</li>
+<li>k<sub>B</sub> = 1.380649 &times; 10<sup>&minus;23</sup> J/K (Boltzmann constant); q = 1.602176634 &times; 10<sup>&minus;19</sup> C (elementary charge); T: cell temperature (K)</li>
+</ul>
 <p>Planned content:</p>
 <ul>
-<li>Single-diode model I(V) = I<sub>L</sub> &minus; I<sub>0</sub>(e<sup>V/(nV<sub>T</sub>)</sup> &minus; 1) and its parameters with units</li>
+<li>Parameter values used for the cell, with units</li>
 <li>Condition for maximum power: dP/dV = 0, solved for V with Newton's method</li>
 <li>Iteration table, stopping criterion and effect of the initial guess</li>
 <li>Independent check (grid search of P(V))</li>
