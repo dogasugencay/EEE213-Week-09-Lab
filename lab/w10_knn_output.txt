@@ -1,4 +1,4 @@
-Python 3.13.18, pandas 3.0.5, scikit-learn 1.9.1
+Python 3.9.6, pandas 2.3.3, scikit-learn 1.6.1
 Data: 9568 rows, train 7654, test 1914
 Features: AT, V, AP, RH | target: PE (MW)
 
