@@ -1,0 +1,33 @@
+Python 3.13.18, pandas 3.0.5, scikit-learn 1.9.1
+Data: 9568 rows, train 7654, test 1914
+Features: AT, V, AP, RH | target: PE (MW)
+
+[3.3] 5-fold CV, seed 0, validation fold sizes (rows): 1531, 1531, 1531, 1531, 1530
+[3.3] validation (CV) MAE per k, mean +/- sample std over 5 folds:
+      k =  1: 2.993 +/- 0.081 MW
+      k =  2: 2.800 +/- 0.035 MW
+      k =  3: 2.763 +/- 0.079 MW
+      k =  5: 2.816 +/- 0.087 MW
+      k =  7: 2.876 +/- 0.074 MW
+      k = 10: 2.917 +/- 0.050 MW
+      k = 15: 3.011 +/- 0.037 MW
+      k = 20: 3.080 +/- 0.030 MW
+      k = 30: 3.170 +/- 0.039 MW
+      k = 50: 3.297 +/- 0.050 MW
+      k = 100: 3.494 +/- 0.082 MW
+[3.3] chosen k = 3: validation MAE 2.763 +/- 0.079 MW
+
+[final] k = 3, fitted on all 7654 training rows
+[final] training MAE 1.811 MW (each training row is its own nearest neighbour)
+[final] test MAE 2.743 MW
+
+[slides] k = 1: training MAE 0.00 MW (memorises every row)
+[slides] k = 3 without scaling: test MAE 2.88 MW
+[slides] first test row (file line 7656): true PE 483.12 MW
+         neighbour file line 7162: AT 6.24, V 35.77, AP 1019.24, RH 70.70, PE 483.36 MW
+         neighbour file line 7469: AT 7.16, V 38.56, AP 1019.17, RH 70.10, PE 486.12 MW
+         neighbour file line 4630: AT 6.22, V 38.68, AP 1017.87, RH 69.41, PE 483.55 MW
+[slides] prediction (mean of 3) 484.34 MW, abs error 1.22 MW
+
+[4.1] baseline (training mean PE 454.44 MW) test MAE 14.72 MW
+[4.3] linear regression on AT, V, AP, RH: training MAE 3.616 MW, test MAE 3.659 MW
