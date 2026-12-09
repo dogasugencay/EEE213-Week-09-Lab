@@ -1,0 +1,46 @@
+Python 3.13.18, NumPy 2.5.3
+
+[3.2] parameters (stated assumptions): I_L = 5.0 A, I_0 = 1.0e-09 A, n = 1.2 (dimensionless), T = 298.15 K
+[3.2] V_T = k_B T / q = 0.025693 V | n V_T = 0.030831 V
+[3.2] allowed range of V: 0 < V < V_oc = 0.688542 V (I_sc = I(0) = 5.000 A)
+
+[4] derivative check, central difference with h = 1e-06 V:
+      V = 0.50 V: f' = -6.525621e+00 A/V, finite difference = -6.525621e+00 A/V, |difference| = 1.0e-09 A/V, relative 1.5e-10
+      V = 0.55 V: f' = -3.597251e+01 A/V, finite difference = -3.597251e+01 A/V, |difference| = 8.9e-09 A/V, relative 2.5e-10
+      V = 0.60 V: f' = -1.969735e+02 A/V, finite difference = -1.969735e+02 A/V, |difference| = 4.8e-08 A/V, relative 2.4e-10
+      V = 0.65 V: f' = -1.072403e+03 A/V, finite difference = -1.072403e+03 A/V, |difference| = 2.6e-07 A/V, relative 2.4e-10
+      V = 0.68 V: f' = -2.957179e+03 A/V, finite difference = -2.957179e+03 A/V, |difference| = 7.2e-07 A/V, relative 2.4e-10
+[4] largest |difference|: 7.2e-07 A/V | largest relative difference: 2.5e-10 (dimensionless)
+
+[5] Newton from V_0 = V_oc = 0.688542 V (TOL_V = 1e-12 V, TOL_F = 1e-12 A, MAX_IT = 50):
+      m   V_m (V)              f(V_m) (A)       |dV| (V)
+      0   0.688541709688641    -1.117e+02
+      1   0.660244742907853    -3.976e+01    2.830e-02
+      2   0.634027194560330    -1.340e+01    2.622e-02
+      3   0.612569409511967    -3.878e+00    2.146e-02
+      4   0.599718571950009    -7.348e-01    1.285e-02
+      5   0.595952498537475    -4.503e-02    3.766e-03
+      6   0.595690197906225    -1.999e-04    2.623e-04
+      7   0.595689022845693    -3.989e-09    1.175e-06
+      8   0.595689022822249    +6.217e-15    2.344e-11
+      9   0.595689022822249    +6.217e-15    3.654e-17
+[5] converged: True after 9 iterations
+[5] V_mp = 0.595689 V, I_mp = 4.753950 A, P_mp = 2.831876 W
+[5] fill factor P_mp / (V_oc I_sc) = 0.8226 (dimensionless)
+
+[5] effect of the initial guess:
+      V_0 = 0.1000 V: not converged (overflow), stopped after 1 iteration(s)
+      V_0 = 0.3000 V: not converged (overflow), stopped after 1 iteration(s)
+      V_0 = 0.4000 V: not converged (overflow), stopped after 1 iteration(s)
+      V_0 = 0.5000 V: V = 0.595689 V after 28 iteration(s)
+      V_0 = 0.5500 V: V = 0.595689 V after 9 iteration(s)
+      V_0 = 0.6000 V: V = 0.595689 V after 5 iteration(s)
+      V_0 = 0.6500 V: V = 0.595689 V after 7 iteration(s)
+      V_0 = 0.6885 V: V = 0.595689 V after 9 iteration(s)
+      V_0 = 0.8000 V: V = 0.595689 V after 12 iteration(s)
+
+[6] independent check: P(V) on a grid 0 to V_oc, step 1e-06 V (688542 points)
+[6] grid maximum: V = 0.595689 V, P = 2.831876 W
+[6] difference from Newton: |dV| = 2.3e-08 V, |dP| = 4.4e-14 W
+
+[fig] written: figures/w11_iv_pv.png

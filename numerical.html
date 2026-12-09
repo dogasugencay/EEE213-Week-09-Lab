@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Numerical problem | EEE213 project</title>
 <link rel="stylesheet" href="style.css">
+<style>
+pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 10px 12px; overflow-x: auto; font-size: 0.82rem; line-height: 1.4; }
+table { border-collapse: collapse; margin: 8px 0 16px; font-size: 0.92rem; }
+th, td { border: 1px solid #d0d7de; padding: 4px 10px; text-align: left; }
+th { background: #f6f8fa; }
+.eq { background: #f6f8fa; border-left: 3px solid #0969da; padding: 6px 12px; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; }
+figure { margin: 16px 0; }
+figure img { max-width: 100%; border: 1px solid #d0d7de; border-radius: 6px; }
+figcaption { font-size: 0.9rem; color: #424a53; margin-top: 6px; }
+</style>
 </head>
 <body>
 <header>
@@ -13,28 +23,87 @@
 </header>
 <main>
 <h1>Numerical problem</h1>
-<p class="status">Placeholder &ndash; in progress</p>
-<h2>Solar-cell maximum power point (Newton's method)</h2>
-<h3>Governing equation</h3>
-<p>Single-diode model of the cell current:</p>
-<p>I(V) = I<sub>L</sub> &minus; I<sub>0</sub> [exp(V / (n V<sub>T</sub>)) &minus; 1], with V<sub>T</sub> = k<sub>B</sub>T / q</p>
-<p>Output power P(V) = V &middot; I(V). The maximum power point is where dP/dV = 0:</p>
-<p>f(V) = I<sub>L</sub> &minus; I<sub>0</sub> [exp(V / (n V<sub>T</sub>)) &minus; 1] &minus; (I<sub>0</sub> V / (n V<sub>T</sub>)) exp(V / (n V<sub>T</sub>)) = 0 &nbsp;[A]</p>
-<p>Newton's method: V<sub>m+1</sub> = V<sub>m</sub> &minus; f(V<sub>m</sub>) / f&prime;(V<sub>m</sub>)</p>
+<p class="status">Sections 1&ndash;6 complete (Week 11)</p>
+<p><strong>Solar-cell maximum power point with Newton's method</strong> (problem No. 4). Every number on this page is printed by <a href="lab/w11_mpp.py">lab/w11_mpp.py</a>; complete console output: <a href="lab/w11_mpp_output.txt">lab/w11_mpp_output.txt</a>. Run from the repository folder: <code>python lab/w11_mpp.py</code>.</p>
+
+<h2>1. Problem: model, parameters and question</h2>
+<h3>Model and assumptions</h3>
+<p>Single-diode model of one photovoltaic cell: a light-generated current source in parallel with an ideal diode. Assumptions: series and shunt resistances neglected; uniform irradiance (about 1000 W/m&sup2;) and constant cell temperature 298.15 K; steady state, no transients; one cell, no module or converter; I<sub>L</sub>, I<sub>0</sub> and n do not depend on voltage; the operating point lies between short circuit (0 V) and open circuit (V<sub>oc</sub>).</p>
+<h3>Unknown and parameters</h3>
+<p>Unknown: the cell voltage at maximum power, V<sub>mp</sub> (V), with 0 &lt; V<sub>mp</sub> &lt; V<sub>oc</sub> = 0.688542 V.</p>
+<table>
+<tr><th>Parameter</th><th>Value</th><th>Unit</th><th>Source</th></tr>
+<tr><td>I<sub>L</sub>, light-generated current</td><td>5.0</td><td>A</td><td>stated assumption (crystalline-silicon cell, about 1000 W/m&sup2;)</td></tr>
+<tr><td>I<sub>0</sub>, diode saturation current</td><td>1.0 &times; 10<sup>&minus;9</sup></td><td>A</td><td>stated assumption</td></tr>
+<tr><td>n, diode ideality factor</td><td>1.2</td><td>dimensionless</td><td>stated assumption</td></tr>
+<tr><td>T, cell temperature</td><td>298.15</td><td>K</td><td>stated assumption (25 &deg;C)</td></tr>
+<tr><td>k<sub>B</sub>, Boltzmann constant</td><td>1.380649 &times; 10<sup>&minus;23</sup></td><td>J/K</td><td>exact SI value</td></tr>
+<tr><td>q, elementary charge</td><td>1.602176634 &times; 10<sup>&minus;19</sup></td><td>C</td><td>exact SI value</td></tr>
+</table>
+<p>Derived: V<sub>T</sub> = k<sub>B</sub>T/q = 0.025693 V; n V<sub>T</sub> = 0.030831 V; I<sub>sc</sub> = I(0) = 5.000 A.</p>
+<h3>Governing equations</h3>
+<p class="eq">I(V) = I<sub>L</sub> &minus; I<sub>0</sub> [exp(V/(n V<sub>T</sub>)) &minus; 1], &nbsp; V<sub>T</sub> = k<sub>B</sub>T/q, &nbsp; P(V) = V &middot; I(V)</p>
+<p>Units: V, V<sub>T</sub> in V; I, I<sub>L</sub>, I<sub>0</sub> in A; P in W; T in K; k<sub>B</sub> in J/K; q in C; n dimensionless.</p>
+<h3>The question</h3>
+<p>At what cell voltage V<sub>mp</sub> (V) does the cell deliver maximum power, and what are the corresponding current I<sub>mp</sub> (A), maximum power P<sub>mp</sub> (W) and fill factor (dimensionless)?</p>
+
+<h2>2. Equation in solved form and its derivative</h2>
+<p>Maximum power where dP/dV = I(V) + V&middot;dI/dV = 0. With x = V/(n V<sub>T</sub>) (dimensionless) and dx/dV = 1/(n V<sub>T</sub>):</p>
+<p class="eq">f(V) = I<sub>L</sub> &minus; I<sub>0</sub> (e<sup>x</sup> &minus; 1) &minus; I<sub>0</sub> x e<sup>x</sup> = 0 &nbsp; [A]</p>
+<p>Derivative, derived by hand term by term: d/dV[I<sub>L</sub>] = 0; d/dV[&minus;I<sub>0</sub>(e<sup>x</sup> &minus; 1)] = &minus;(I<sub>0</sub>/(n V<sub>T</sub>)) e<sup>x</sup>; d/dV[&minus;I<sub>0</sub> x e<sup>x</sup>] = &minus;(I<sub>0</sub>/(n V<sub>T</sub>)) (e<sup>x</sup> + x e<sup>x</sup>). Sum:</p>
+<p class="eq">f&prime;(V) = &minus;(I<sub>0</sub>/(n V<sub>T</sub>)) e<sup>x</sup> (2 + x) &nbsp; [A/V]</p>
+<p>One unknown, so the Jacobian is this single 1 &times; 1 entry. f&prime;(V) &lt; 0 for all V &ge; 0, so f decreases monotonically from f(0) = I<sub>L</sub> &gt; 0 and has exactly one root.</p>
+
+<h2>3. Algorithm and settings</h2>
 <ul>
-<li>V: cell voltage (V); I: cell current (A); P: power (W)</li>
-<li>I<sub>L</sub>: light-generated current (A); I<sub>0</sub>: diode saturation current (A)</li>
-<li>n: diode ideality factor (dimensionless); V<sub>T</sub>: thermal voltage (V)</li>
-<li>k<sub>B</sub> = 1.380649 &times; 10<sup>&minus;23</sup> J/K (Boltzmann constant); q = 1.602176634 &times; 10<sup>&minus;19</sup> C (elementary charge); T: cell temperature (K)</li>
+<li><strong>Algorithm:</strong> Newton's method, V<sub>m+1</sub> = V<sub>m</sub> &minus; f(V<sub>m</sub>)/f&prime;(V<sub>m</sub>), with the hand-derived f&prime;. A run stops as not converged if V or f(V) becomes non-finite (overflow).</li>
+<li><strong>Starting value:</strong> V<sub>0</sub> = V<sub>oc</sub> = n V<sub>T</sub> ln(I<sub>L</sub>/I<sub>0</sub> + 1) = 0.688542 V (closed form), where f&prime; is large and Newton converges reliably.</li>
+<li><strong>Convergence criterion:</strong> stop when |V<sub>m+1</sub> &minus; V<sub>m</sub>| &lt; 10<sup>&minus;12</sup> V and |f(V<sub>m+1</sub>)| &lt; 10<sup>&minus;12</sup> A within at most 50 iterations (count); otherwise reported as not converged and no root is given.</li>
 </ul>
-<p>Planned content:</p>
-<ul>
-<li>Parameter values used for the cell, with units</li>
-<li>Condition for maximum power: dP/dV = 0, solved for V with Newton's method</li>
-<li>Iteration table, stopping criterion and effect of the initial guess</li>
-<li>Independent check (grid search of P(V))</li>
-<li>I&ndash;V and P&ndash;V curves with the maximum power point marked</li>
-</ul>
+<h3>Effect of the starting value</h3>
+<table>
+<tr><th>V<sub>0</sub> (V)</th><th>Outcome</th><th>Iterations (count)</th></tr>
+<tr><td>0.1000, 0.3000, 0.4000</td><td>not converged (overflow)</td><td>stopped after 1</td></tr>
+<tr><td>0.5000</td><td>0.595689 V</td><td>28</td></tr>
+<tr><td>0.5500</td><td>0.595689 V</td><td>9</td></tr>
+<tr><td>0.6000</td><td>0.595689 V</td><td>5</td></tr>
+<tr><td>0.6500</td><td>0.595689 V</td><td>7</td></tr>
+<tr><td>0.6885 (V<sub>oc</sub>)</td><td>0.595689 V</td><td>9</td></tr>
+<tr><td>0.8000</td><td>0.595689 V</td><td>12</td></tr>
+</table>
+<p>At low voltage f&prime; is almost zero (f&prime;(0.1 V) &asymp; &minus;4 &times; 10<sup>&minus;6</sup> A/V) while f &asymp; I<sub>L</sub>, so the first Newton step is enormous and exp overflows. Starting at or above the root avoids this.</p>
+
+<h2>4. Results</h2>
+<h3>Iteration table (as printed by the code)</h3>
+<pre>      m   V_m (V)              f(V_m) (A)       |dV| (V)
+      0   0.688541709688641    -1.117e+02
+      1   0.660244742907853    -3.976e+01    2.830e-02
+      2   0.634027194560330    -1.340e+01    2.622e-02
+      3   0.612569409511967    -3.878e+00    2.146e-02
+      4   0.599718571950009    -7.348e-01    1.285e-02
+      5   0.595952498537475    -4.503e-02    3.766e-03
+      6   0.595690197906225    -1.999e-04    2.623e-04
+      7   0.595689022845693    -3.989e-09    1.175e-06
+      8   0.595689022822249    +6.217e-15    2.344e-11
+      9   0.595689022822249    +6.217e-15    3.654e-17
+converged: True after 9 iterations</pre>
+<p>From iteration 6 on, each step is roughly the square of the previous one (2.6 &times; 10<sup>&minus;4</sup> &rarr; 1.2 &times; 10<sup>&minus;6</sup> &rarr; 2.3 &times; 10<sup>&minus;11</sup> V): quadratic convergence. The residual stops at 6 &times; 10<sup>&minus;15</sup> A, the rounding level of double precision.</p>
+<h3>Result</h3>
+<p><strong>V<sub>mp</sub> = 0.595689 V, I<sub>mp</sub> = 4.753950 A, P<sub>mp</sub> = 2.831876 W</strong>, fill factor P<sub>mp</sub>/(V<sub>oc</sub> I<sub>sc</sub>) = 0.8226 (dimensionless), after 9 Newton iterations (count) from V<sub>0</sub> = 0.688542 V.</p>
+<figure>
+<img src="figures/w11_iv_pv.png" alt="I-V and P-V curves of the single-diode cell with the maximum power point marked">
+<figcaption>I&ndash;V curve (blue, left axis: current I in A) and P&ndash;V curve (orange, right axis: power P in W) versus cell voltage V (V). The dot marks the maximum power point from Newton's method, 0.5957 V and 2.8319 W; current stays near 5 A up to about 0.5 V and falls to zero at V<sub>oc</sub> = 0.6885 V.</figcaption>
+</figure>
+
+<h2>5. Checks</h2>
+<h3>Derivative check</h3>
+<p>Central difference f&prime;<sub>FD</sub>(V) = [f(V + h) &minus; f(V &minus; h)]/(2h) with h = 10<sup>&minus;6</sup> V, at V = 0.50, 0.55, 0.60, 0.65 and 0.68 V. Largest difference from the hand-derived f&prime;: <strong>7.2 &times; 10<sup>&minus;7</sup> A/V</strong> (at 0.68 V, where |f&prime;| = 2957 A/V); largest relative difference: 2.5 &times; 10<sup>&minus;10</sup> (dimensionless). Both are at rounding level, so the derivative is confirmed.</p>
+<h3>Independent check</h3>
+<p>Brute-force grid search of P(V) = V&middot;I(V) at 688,542 points (count) from 0 to V<sub>oc</sub>, step 10<sup>&minus;6</sup> V, taking the largest value; it uses neither f&prime; nor Newton's method. Result: V = 0.595689 V, P = 2.831876 W. Agreement with Newton: <strong>|&Delta;V| = 2.3 &times; 10<sup>&minus;8</sup> V</strong> (below the 10<sup>&minus;6</sup> V grid step) and |&Delta;P| = 4.4 &times; 10<sup>&minus;14</sup> W.</p>
+
+<h2>6. Meaning and limitation</h2>
+<p><strong>Physical meaning.</strong> Held at V<sub>mp</sub> = 0.595689 V, the cell delivers I<sub>mp</sub> = 4.753950 A and its largest possible power, P<sub>mp</sub> = 2.831876 W; at any other voltage it delivers less. A maximum-power-point tracker should therefore keep the cell near this voltage. The fill factor 0.8226 (dimensionless) means it delivers 82 % of the ideal product V<sub>oc</sub>&middot;I<sub>sc</sub>.</p>
+<p><strong>Limitation.</strong> The model neglects series and shunt resistance. A real cell's series resistance drops voltage inside the cell, lowering V<sub>mp</sub>, P<sub>mp</sub> and the fill factor, so 2.831876 W is an upper bound; including it makes I(V) implicit, needing a second Newton solve inside each step.</p>
 </main>
 <footer>EEE213 course project &middot; Doğa Su Gençay</footer>
 </body>
