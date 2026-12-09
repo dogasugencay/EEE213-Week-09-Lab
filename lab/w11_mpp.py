@@ -100,6 +100,18 @@ for v in [0.50, 0.55, 0.60, 0.65, 0.68]:
 print(f"[4] largest |difference|: {worst_abs:.1e} A/V | largest relative difference: "
       f"{worst:.1e} (dimensionless)")
 
+# would the check catch a mistake? deliberately wrong derivative: product-rule
+# term x e^x dropped, so (1 + x) instead of (2 + x)
+def fprime_wrong(v):
+    x = v / A
+    return -(I_0 / A) * np.exp(x) * (1.0 + x)
+
+
+bad = max(abs((f(v + H) - f(v - H)) / (2 * H) - fprime_wrong(v)) / abs(fprime_wrong(v))
+          for v in [0.50, 0.55, 0.60, 0.65, 0.68])
+print(f"[4] same check on a deliberately wrong f' (1 + x instead of 2 + x): "
+      f"largest relative difference {bad:.1e} (dimensionless)")
+
 # ---------------- Newton from the open-circuit voltage ----------------
 V0 = V_OC
 print(f"\n[5] Newton from V_0 = V_oc = {V0:.6f} V "

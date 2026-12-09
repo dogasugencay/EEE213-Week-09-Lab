@@ -97,7 +97,7 @@ converged: True after 9 iterations</pre>
 
 <h2>5. Checks</h2>
 <h3>Derivative check</h3>
-<p>Central difference f&prime;<sub>FD</sub>(V) = [f(V + h) &minus; f(V &minus; h)]/(2h) with h = 10<sup>&minus;6</sup> V, at V = 0.50, 0.55, 0.60, 0.65 and 0.68 V. Largest difference from the hand-derived f&prime;: <strong>7.2 &times; 10<sup>&minus;7</sup> A/V</strong> (at 0.68 V, where |f&prime;| = 2957 A/V); largest relative difference: 2.5 &times; 10<sup>&minus;10</sup> (dimensionless). Both are at rounding level, so the derivative is confirmed.</p>
+<p>Central difference f&prime;<sub>FD</sub>(V) = [f(V + h) &minus; f(V &minus; h)]/(2h) with h = 10<sup>&minus;6</sup> V, at V = 0.50, 0.55, 0.60, 0.65 and 0.68 V. Largest difference from the hand-derived f&prime;: <strong>7.2 &times; 10<sup>&minus;7</sup> A/V</strong> (at 0.68 V, where |f&prime;| = 2957 A/V); largest relative difference: 2.5 &times; 10<sup>&minus;10</sup> (dimensionless). Both are at rounding level, so the derivative is confirmed. To show the check would catch a mistake, the code repeats it on a deliberately wrong derivative (product-rule term dropped: 1 + x instead of 2 + x): the largest relative difference becomes <strong>5.8 &times; 10<sup>&minus;2</sup></strong> (dimensionless), about 10<sup>8</sup> times larger.</p>
 <h3>Independent check</h3>
 <p>Brute-force grid search of P(V) = V&middot;I(V) at 688,542 points (count) from 0 to V<sub>oc</sub>, step 10<sup>&minus;6</sup> V, taking the largest value; it uses neither f&prime; nor Newton's method. Result: V = 0.595689 V, P = 2.831876 W. Agreement with Newton: <strong>|&Delta;V| = 2.3 &times; 10<sup>&minus;8</sup> V</strong> (below the 10<sup>&minus;6</sup> V grid step) and |&Delta;P| = 4.4 &times; 10<sup>&minus;14</sup> W.</p>
 
