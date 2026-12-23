@@ -12,16 +12,21 @@
 <nav><a href="index.html" class="current">Home</a> <a href="numerical.html">Numerical problem</a> <a href="data-model.html">Data and model</a> <a href="presentation.html">Presentation</a> <a href="code.html">Code and statement</a></nav>
 </header>
 <main>
-<h1>EEE213 project</h1>
+<h1>Solar-cell maximum power point and airfoil-noise prediction</h1>
+<p>EEE213 term project: one numerical problem and one machine-learning comparison.</p>
 <p><strong>Student:</strong> Doğa Su Gençay<br>
-<strong>Week 10 method:</strong> k-nearest neighbours (No. 4)<br>
-<strong>Numerical problem:</strong> Solar-cell maximum power point, solved with Newton's method (No. 4)</p>
+<strong>Numerical problem:</strong> solar-cell maximum power point, solved with Newton's method (No. 4)<br>
+<strong>Models:</strong> linear regression, k-nearest neighbours (Week 10 method, No. 4) and random forest</p>
+<h2>Abstract: numerical problem</h2>
+<p>A solar cell delivers its largest power at one particular voltage. This page finds that voltage for a single-diode cell model by solving dP/dV = 0 with Newton's method and a derivative worked out by hand. Starting from the open-circuit voltage, the method converges in 9 iterations (count) to 0.595689 V, where the cell delivers 4.753950 A and 2.831876 W. An independent grid search agrees within 2.3 &times; 10<sup>&minus;8</sup> V. Series and shunt resistances are neglected, so a real cell delivers less power.</p>
+<h2>Abstract: data and model</h2>
+<p>Three regression models predict the sound level of an airfoil from five wind-tunnel quantities, using 1503 NASA measurements (count) from the UCI repository. Whole wind-tunnel runs are kept together in the split and in 5-fold cross-validation, so the models are judged on conditions they have not seen. Random forest is best, with a test mean absolute error of 2.248 dB, against 2.745 dB for k-nearest neighbours, 4.250 dB for linear regression and 5.622 dB for always predicting the mean. Its errors are largest at angles of attack above 12 deg, and all data come from one airfoil shape.</p>
 <h2>Pages</h2>
 <ul class="pages">
 <li><a href="numerical.html">Numerical problem</a> &ndash; solar-cell maximum power point with Newton's method and an independent check</li>
-<li><a href="data-model.html">Data and model</a> &ndash; k-nearest neighbours on a documented dataset</li>
+<li><a href="data-model.html">Data and model</a> &ndash; three models compared on the Airfoil Self-Noise data, with diagnostics</li>
 <li><a href="presentation.html">Presentation</a> &ndash; Week 10 slides and the final presentation</li>
-<li><a href="code.html">Code and statement</a> &ndash; repository, how to run it, sources and AI-use statement</li>
+<li><a href="code.html">Code and statement</a> &ndash; repository, how to run it, references, dataset licence and AI-use statement</li>
 </ul>
 </main>
 <footer>EEE213 course project &middot; Doğa Su Gençay</footer>

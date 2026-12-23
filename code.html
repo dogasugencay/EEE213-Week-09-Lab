@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code and statement | EEE213 project</title>
 <link rel="stylesheet" href="style.css">
+<style>
+pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 10px 12px; overflow-x: auto; font-size: 0.82rem; line-height: 1.4; }
+table { border-collapse: collapse; margin: 8px 0 16px; font-size: 0.92rem; }
+th, td { border: 1px solid #d0d7de; padding: 4px 10px; text-align: left; }
+th { background: #f6f8fa; }
+.eq { background: #f6f8fa; border-left: 3px solid #0969da; padding: 6px 12px; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; }
+figure { margin: 16px 0; }
+figure img { max-width: 100%; border: 1px solid #d0d7de; border-radius: 6px; }
+figcaption { font-size: 0.9rem; color: #424a53; margin-top: 6px; }
+</style>
 </head>
 <body>
 <header>
@@ -13,15 +23,37 @@
 </header>
 <main>
 <h1>Code and statement</h1>
-<p class="status">Placeholder &ndash; in progress</p>
-<h2>Repository</h2>
-<p><a href="https://github.com/dogasugencay/EEE213-Week-09-Lab">github.com/dogasugencay/EEE213-Week-09-Lab</a></p>
-<h2>How to run</h2>
-<p>From the repository folder: <code>python lab/w09.py</code> (requires NumPy and pandas). Project scripts will be listed here.</p>
-<h2>Sources</h2>
-<p>To be added.</p>
-<h2>AI-use statement</h2>
-<p>To be added.</p>
+<h2>1. Repository and how to run</h2>
+<p>Repository: <a href="https://github.com/dogasugencay/EEE213-Week-09-Lab">github.com/dogasugencay/EEE213-Week-09-Lab</a>. From a fresh copy:</p>
+<pre>git clone https://github.com/dogasugencay/EEE213-Week-09-Lab.git
+cd EEE213-Week-09-Lab
+pip3 install -r requirements.txt
+python3 lab/w11_mpp.py
+python3 lab/project_ml.py</pre>
+<table>
+<tr><th>Script</th><th>What it prints</th><th>Committed output</th></tr>
+<tr><td><a href="lab/w11_mpp.py">lab/w11_mpp.py</a></td><td>every number on the numerical page</td><td><a href="lab/w11_mpp_output.txt">w11_mpp_output.txt</a></td></tr>
+<tr><td><a href="lab/project_ml.py">lab/project_ml.py</a></td><td>every number on the data and model page</td><td><a href="lab/project_ml_output.txt">project_ml_output.txt</a></td></tr>
+<tr><td><a href="lab/w10_knn.py">lab/w10_knn.py</a></td><td>every number on the Week 10 slides</td><td><a href="lab/w10_knn_output.txt">w10_knn_output.txt</a></td></tr>
+<tr><td><a href="lab/w09.py">lab/w09.py</a></td><td>the Week 9 lab numbers (not used in the project)</td><td><a href="lab/w09_output.txt">w09_output.txt</a></td></tr>
+</table>
+<p><strong>Versions:</strong> Python 3.9.6, numpy 2.0.2, pandas 2.3.3, scikit-learn 1.6.1, matplotlib 3.9.4.</p>
+<p><strong>Random seeds:</strong> 0 (dimensionless), set as <code>SEED = 0</code> in lab/project_ml.py and lab/w10_knn.py. The other two scripts use no randomness.</p>
+<h2>2. Dataset licence</h2>
+<p>The project uses the Airfoil Self-Noise dataset [1], licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Its conditions are met by crediting the authors, linking the licence and stating the changes: column names were added and the file was saved as CSV; the values are unchanged. The copy was taken from the R package LIC [3].</p>
+<h2>3. References</h2>
+<p>[1] T. Brooks, D. Pope, and M. Marcolini, &ldquo;Airfoil Self-Noise,&rdquo; UCI Machine Learning Repository, 1989. [Dataset]. doi: <a href="https://doi.org/10.24432/C5VW2C">10.24432/C5VW2C</a>.</p>
+<p>[2] T. F. Brooks, D. S. Pope, and M. A. Marcolini, &ldquo;Airfoil self-noise and prediction,&rdquo; NASA, Hampton, VA, USA, Ref. Publ. 1218, Jul. 1989. [Online]. Available: <a href="https://ntrs.nasa.gov/citations/19890016302">ntrs.nasa.gov/citations/19890016302</a></p>
+<p>[3] G. Guo, Y. Sun, G. Qian, and Q. Wang, <em>LIC: The LIC Criterion for Optimal Subset Selection</em>, R package version 0.0.2, CRAN. [Online]. Available: <a href="https://github.com/cran/LIC">github.com/cran/LIC</a></p>
+<p>[4] P. T&uuml;fekci and H. Kaya, &ldquo;Combined Cycle Power Plant,&rdquo; UCI Machine Learning Repository, 2014. [Dataset]. doi: <a href="https://doi.org/10.24432/C5002N">10.24432/C5002N</a>. (Weeks 9 and 10 only.)</p>
+<p>[5] C. Honsberg and S. Bowden, &ldquo;IV curve,&rdquo; PVEducation. [Online]. Available: <a href="https://www.pveducation.org/">pveducation.org</a> (Single-diode equation and maximum power point.)</p>
+<p>[6] <em>The International System of Units (SI)</em>, 9th ed., Bureau International des Poids et Mesures, S&egrave;vres, France, 2019. (Exact values of k<sub>B</sub> and q.)</p>
+<p>[7] T. Hastie, R. Tibshirani, and J. Friedman, <em>The Elements of Statistical Learning</em>, 2nd ed. New York, NY, USA: Springer, 2009.</p>
+<p>[8] F. Pedregosa <em>et al.</em>, &ldquo;Scikit-learn: Machine learning in Python,&rdquo; <em>J. Mach. Learn. Res.</em>, vol. 12, pp. 2825&ndash;2830, 2011.</p>
+<h2>4. AI-use statement</h2>
+<p><strong>Tool:</strong> Claude (Anthropic).</p>
+<p><strong>What it did:</strong> Claude suggested the Airfoil Self-Noise dataset, wrote the script lab/project_ml.py, and drafted the text of this site and of the submission form. It also helped with the Week 9 to 11 scripts and pages.</p>
+<p><strong>How I checked it:</strong> I ran lab/w11_mpp.py and lab/project_ml.py on my own computer, also from a fresh clone, and compared their output with the numbers on the site. My run differed slightly from Claude's in the last decimals, so the site shows the numbers from my computer.</p>
 </main>
 <footer>EEE213 course project &middot; Doğa Su Gençay</footer>
 </body>
