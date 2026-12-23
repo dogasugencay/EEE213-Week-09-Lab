@@ -1,4 +1,4 @@
-Python 3.13.18, NumPy 2.5.3
+Python 3.9.6, NumPy 2.0.2
 
 [3.2] parameters (stated assumptions): I_L = 5.0 A, I_0 = 1.0e-09 A, n = 1.2 (dimensionless), T = 298.15 K
 [3.2] V_T = k_B T / q = 0.025693 V | n V_T = 0.030831 V
