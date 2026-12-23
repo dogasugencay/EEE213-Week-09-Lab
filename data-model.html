@@ -24,7 +24,7 @@ figcaption { font-size: 0.9rem; color: #424a53; margin-top: 6px; }
 <main>
 <h1>Data and model</h1>
 <p><strong>Predicting airfoil self-noise: linear regression, k-nearest neighbours and random forest compared.</strong> Every number on this page is printed by <a href="lab/project_ml.py">lab/project_ml.py</a>; complete console output: <a href="lab/project_ml_output.txt">lab/project_ml_output.txt</a>. Run from the repository folder: <code>python3 lab/project_ml.py</code>.</p>
-<p>The numbers come from a Mac with an Apple processor and the versions in <a href="requirements.txt">requirements.txt</a>. On another type of processor, k-NN and random forest results can differ slightly in the last decimals (random forest test MAE 2.244 dB instead of 2.248 dB on a Linux machine); the chosen model and hyperparameters were the same.</p>
+<p>The numbers come from a Mac with an Apple processor and the versions in <a href="requirements.txt">requirements.txt</a>. On another type of processor, k-NN and random forest results can differ slightly in the last decimals; the chosen model and hyperparameters were the same.</p>
 <h2>1. Data card</h2>
 <table>
 <tr><th>Dataset</th><td>Airfoil Self-Noise, UCI Machine Learning Repository (T. Brooks, D. Pope, M. Marcolini, 1989), <a href="https://doi.org/10.24432/C5VW2C">doi.org/10.24432/C5VW2C</a></td></tr>
@@ -74,19 +74,19 @@ figcaption { font-size: 0.9rem; color: #424a53; margin-top: 6px; }
 <h3>Learning curve</h3>
 <figure>
 <img src="figures/ml_learning_curve.png" alt="Training and validation error of the random forest against the number of training runs">
-<figcaption>MAE (dB) against the number of training runs (count). Validation error falls from 4.083 dB at 7 runs to 2.013 dB at 67 runs; training error stays near 0.4 to 0.5 dB.</figcaption>
+<figcaption>The random forest still improves with more data. MAE (dB) against the number of training runs (count): validation error falls from 4.083 dB at 7 runs to 2.013 dB at 67 runs; training error stays near 0.4 to 0.5 dB.</figcaption>
 </figure>
 <p>At full size the training MAE is 0.428 dB and the validation MAE 2.013 dB. This wide gap, still closing as runs are added, means the model is limited by variance: more wind-tunnel conditions should help.</p>
 <h3>Residuals</h3>
 <figure>
 <img src="figures/ml_residuals.png" alt="Residuals of the random forest against angle of attack">
-<figcaption>Residual, measured minus predicted (dB), against angle of attack (deg), validation folds. The spread grows with angle.</figcaption>
+<figcaption>Errors grow with angle of attack. Residual, measured minus predicted (dB), against angle of attack (deg), validation folds.</figcaption>
 </figure>
 <p>The mean residual is &minus;0.06 dB and its standard deviation 2.86 dB, so there is almost no overall bias. The spread is not constant: MAE is 1.24 dB up to 4 deg, 1.96 dB from 4 to 12 deg and 3.68 dB above 12 deg. The model also pulls extremes towards the middle: the quietest quarter of rows has a mean residual of &minus;1.82 dB (predicted too loud) and the loudest quarter +2.00 dB (predicted too quiet).</p>
 <h3>Permutation importance</h3>
 <figure>
 <img src="figures/ml_importance.png" alt="Permutation importance of the five features">
-<figcaption>Rise in validation MAE (dB) when one feature is shuffled, mean of 10 shuffles in each of 5 folds.</figcaption>
+<figcaption>Frequency matters most, then displacement thickness. Rise in validation MAE (dB) when one feature is shuffled, mean of 10 shuffles in each of 5 folds.</figcaption>
 </figure>
 <p>Frequency matters most (+4.46 dB), then displacement thickness (+2.41 dB) and chord length (+1.38 dB). Angle of attack (+0.46 dB) looks weak partly because displacement thickness carries much of the same information.</p>
 <h2>6. Claim and limitation</h2>

@@ -23,8 +23,7 @@ figcaption { font-size: 0.9rem; color: #424a53; margin-top: 6px; }
 </header>
 <main>
 <h1>Numerical problem</h1>
-<p class="status">Sections 1&ndash;6 complete (Week 11)</p>
-<p><strong>Solar-cell maximum power point with Newton's method</strong> (problem No. 4). Every number on this page is printed by <a href="lab/w11_mpp.py">lab/w11_mpp.py</a>; complete console output: <a href="lab/w11_mpp_output.txt">lab/w11_mpp_output.txt</a>. Run from the repository folder: <code>python lab/w11_mpp.py</code>.</p>
+<p><strong>Solar-cell maximum power point with Newton's method</strong> (problem No. 4). Every number on this page is printed by <a href="lab/w11_mpp.py">lab/w11_mpp.py</a>; complete console output: <a href="lab/w11_mpp_output.txt">lab/w11_mpp_output.txt</a>. Run from the repository folder: <code>python3 lab/w11_mpp.py</code>.</p>
 
 <h2>1. Problem: model, parameters and question</h2>
 <h3>Model and assumptions</h3>
@@ -71,7 +70,7 @@ figcaption { font-size: 0.9rem; color: #424a53; margin-top: 6px; }
 <tr><td>0.6885 (V<sub>oc</sub>)</td><td>0.595689 V</td><td>9</td></tr>
 <tr><td>0.8000</td><td>0.595689 V</td><td>12</td></tr>
 </table>
-<p>At low voltage f&prime; is almost zero (f&prime;(0.1 V) &asymp; &minus;4 &times; 10<sup>&minus;6</sup> A/V) while f &asymp; I<sub>L</sub>, so the first Newton step is enormous and exp overflows. Starting at or above the root avoids this.</p>
+<p>At low voltage f&prime; is almost zero while f &asymp; I<sub>L</sub>, so the first Newton step is enormous and exp overflows. Starting at or above the root avoids this.</p>
 
 <h2>4. Results</h2>
 <h3>Iteration table (as printed by the code)</h3>
@@ -92,7 +91,7 @@ converged: True after 9 iterations</pre>
 <p><strong>V<sub>mp</sub> = 0.595689 V, I<sub>mp</sub> = 4.753950 A, P<sub>mp</sub> = 2.831876 W</strong>, fill factor P<sub>mp</sub>/(V<sub>oc</sub> I<sub>sc</sub>) = 0.8226 (dimensionless), after 9 Newton iterations (count) from V<sub>0</sub> = 0.688542 V.</p>
 <figure>
 <img src="figures/w11_iv_pv.png" alt="I-V and P-V curves of the single-diode cell with the maximum power point marked">
-<figcaption>I&ndash;V curve (blue, left axis: current I in A) and P&ndash;V curve (orange, right axis: power P in W) versus cell voltage V (V). The dot marks the maximum power point from Newton's method, 0.5957 V and 2.8319 W; current stays near 5 A up to about 0.5 V and falls to zero at V<sub>oc</sub> = 0.6885 V.</figcaption>
+<figcaption>The cell delivers its largest power, 2.8319 W, at 0.5957 V. I&ndash;V curve (blue, left axis: current I in A) and P&ndash;V curve (orange, right axis: power P in W) versus cell voltage V (V). The dot marks the maximum power point from Newton's method; current stays near 5 A up to about 0.5 V and falls to zero at V<sub>oc</sub> = 0.6885 V.</figcaption>
 </figure>
 
 <h2>5. Checks</h2>
