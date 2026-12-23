@@ -1,0 +1,49 @@
+Python 3.9.6, NumPy 2.0.2, pandas 2.3.3, scikit-learn 1.6.1; seed 0
+[data] 1503 rows, 106 runs, missing values 0, duplicate rows 0
+[data] level_dB: mean 124.84, std 6.90, min 103.38, max 140.99 dB
+[split] training 1187 rows / 84 runs, test 316 rows / 22 runs, runs in both: 0
+[EDA, training rows] 21 frequency bands from 200 to 20000 Hz, each 1.25 to 1.28 times the previous one
+[EDA, training rows] correlation of angle and thickness: 0.79
+[CV] 5 folds of whole runs, seed 0; random forest uses 300 trees
+[CV] dummy (training mean): chosen no hyperparameter, validation MAE 5.669 +/- 0.225 dB
+[CV] linear regression: chosen no hyperparameter, validation MAE 3.774 +/- 0.251 dB
+[CV] k-nearest neighbours: chosen {'n_neighbors': 15}, validation MAE 2.758 +/- 0.312 dB
+       k =   1: 3.440 dB
+       k =   2: 3.328 dB
+       k =   3: 3.259 dB
+       k =   5: 3.001 dB
+       k =   7: 2.836 dB
+       k =  10: 2.776 dB
+       k =  15: 2.758 dB
+       k =  20: 2.822 dB
+       k =  30: 2.912 dB
+       k =  50: 3.183 dB
+       k = 100: 3.733 dB
+[CV] random forest: chosen {'max_features': 3, 'min_samples_leaf': 1}, validation MAE 2.013 +/- 0.493 dB
+[CV] lowest validation MAE: random forest
+[leak] linear regression: MAE 3.722 dB if rows, not runs, are shuffled into folds (optimistic; run-wise 3.774 dB)
+[leak] k-nearest neighbours: MAE 2.409 dB if rows, not runs, are shuffled into folds (optimistic; run-wise 2.758 dB)
+[leak] random forest: MAE 1.276 dB if rows, not runs, are shuffled into folds (optimistic; run-wise 2.013 dB)
+[learning curve]   7.0 runs: training MAE 0.531 dB, validation MAE 4.083 dB
+[learning curve]  17.0 runs: training MAE 0.502 dB, validation MAE 3.270 dB
+[learning curve]  34.0 runs: training MAE 0.480 dB, validation MAE 2.515 dB
+[learning curve]  50.2 runs: training MAE 0.443 dB, validation MAE 2.207 dB
+[learning curve]  67.2 runs: training MAE 0.428 dB, validation MAE 2.013 dB
+[residuals] measured minus predicted, validation folds: mean -0.06 dB, std 2.86 dB, largest absolute 14.08 dB
+[residuals] angle up to 4 deg: 519 rows, mean -0.12 dB, std 1.59 dB, MAE 1.24 dB
+[residuals] angle 4 to 12 deg: 416 rows, mean 0.10 dB, std 2.59 dB, MAE 1.96 dB
+[residuals] angle above 12 deg: 252 rows, mean -0.18 dB, std 4.72 dB, MAE 3.68 dB
+[residuals] quietest quarter (below 120.2 dB): mean -1.82 dB; loudest quarter (above 130.0 dB): mean 2.00 dB
+[importance] frequency_Hz: MAE rises by 4.46 dB when shuffled
+[importance] thickness_m: MAE rises by 2.41 dB when shuffled
+[importance] chord_m: MAE rises by 1.38 dB when shuffled
+[importance] angle_deg: MAE rises by 0.46 dB when shuffled
+[importance] velocity_m_s: MAE rises by 0.42 dB when shuffled
+[test] test set used once
+[test] dummy (training mean): training MAE 5.636 dB, test MAE 5.622 dB, test RMSE 6.944 dB, worst test run 8.51 dB
+[test] linear regression: training MAE 3.709 dB, test MAE 4.250 dB, test RMSE 5.703 dB, worst test run 8.09 dB
+[test] k-nearest neighbours: training MAE 2.101 dB, test MAE 2.745 dB, test RMSE 3.598 dB, worst test run 5.49 dB
+[test] random forest: training MAE 0.412 dB, test MAE 2.248 dB, test RMSE 3.276 dB, worst test run 6.00 dB
+[test] random forest beats dummy (training mean) in 21 of 22 test runs
+[test] random forest beats linear regression in 20 of 22 test runs
+[test] random forest beats k-nearest neighbours in 17 of 22 test runs

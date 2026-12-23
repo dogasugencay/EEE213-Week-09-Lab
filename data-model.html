@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data and model | EEE213 project</title>
 <link rel="stylesheet" href="style.css">
+<style>
+pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 10px 12px; overflow-x: auto; font-size: 0.82rem; line-height: 1.4; }
+table { border-collapse: collapse; margin: 8px 0 16px; font-size: 0.92rem; }
+th, td { border: 1px solid #d0d7de; padding: 4px 10px; text-align: left; }
+th { background: #f6f8fa; }
+.eq { background: #f6f8fa; border-left: 3px solid #0969da; padding: 6px 12px; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; }
+figure { margin: 16px 0; }
+figure img { max-width: 100%; border: 1px solid #d0d7de; border-radius: 6px; }
+figcaption { font-size: 0.9rem; color: #424a53; margin-top: 6px; }
+</style>
 </head>
 <body>
 <header>
@@ -13,16 +23,75 @@
 </header>
 <main>
 <h1>Data and model</h1>
-<p class="status">Placeholder &ndash; in progress</p>
-<h2>k-nearest neighbours</h2>
-<p>Planned content:</p>
+<p><strong>Predicting airfoil self-noise: linear regression, k-nearest neighbours and random forest compared.</strong> Every number on this page is printed by <a href="lab/project_ml.py">lab/project_ml.py</a>; complete console output: <a href="lab/project_ml_output.txt">lab/project_ml_output.txt</a>. Run from the repository folder: <code>python3 lab/project_ml.py</code>.</p>
+<p>The numbers come from a Mac with an Apple processor and the versions in <a href="requirements.txt">requirements.txt</a>. On another type of processor, k-NN and random forest results can differ slightly in the last decimals (random forest test MAE 2.244 dB instead of 2.248 dB on a Linux machine); the chosen model and hyperparameters were the same.</p>
+<h2>1. Data card</h2>
+<table>
+<tr><th>Dataset</th><td>Airfoil Self-Noise, UCI Machine Learning Repository (T. Brooks, D. Pope, M. Marcolini, 1989), <a href="https://doi.org/10.24432/C5VW2C">doi.org/10.24432/C5VW2C</a></td></tr>
+<tr><th>Licence</th><td>Creative Commons Attribution 4.0 International (CC BY 4.0)</td></tr>
+<tr><th>Origin</th><td>NASA wind-tunnel measurements on NACA 0012 airfoil sections of different sizes, at several speeds and angles of attack</td></tr>
+<tr><th>Size</th><td>1503 rows (count), 5 features, 1 target, 0 missing values, 0 duplicate rows</td></tr>
+<tr><th>Structure</th><td>106 runs (count). A run is one combination of angle, chord and velocity; its rows differ only in frequency</td></tr>
+<tr><th>Task</th><td>Regression: predict the scaled sound pressure level (dB)</td></tr>
+<tr><th>File</th><td><a href="data/airfoil_self_noise.csv">data/airfoil_self_noise.csv</a>, described in <a href="data/README.md">data/README.md</a></td></tr>
+</table>
+<table>
+<tr><th>Column</th><th>Meaning</th><th>Unit</th><th>Role</th></tr>
+<tr><td>frequency_Hz</td><td>frequency</td><td>Hz</td><td>feature</td></tr>
+<tr><td>angle_deg</td><td>angle of attack</td><td>deg</td><td>feature</td></tr>
+<tr><td>chord_m</td><td>chord length</td><td>m</td><td>feature</td></tr>
+<tr><td>velocity_m_s</td><td>free-stream velocity</td><td>m/s</td><td>feature</td></tr>
+<tr><td>thickness_m</td><td>suction-side displacement thickness</td><td>m</td><td>feature</td></tr>
+<tr><td>level_dB</td><td>scaled sound pressure level (mean 124.84, standard deviation 6.90, range 103.38 to 140.99)</td><td>dB</td><td><strong>target</strong></td></tr>
+</table>
+<h2>2. EDA decisions</h2>
 <ul>
-<li>Dataset: source and licence</li>
-<li>Data checks: size, missing values, duplicates, physically possible ranges</li>
-<li>Train/test split</li>
-<li>Baseline and its error</li>
-<li>k-nearest neighbours model, choice of k, feature scaling and test error</li>
+<li><strong>Rows:</strong> all 1503 are kept, because none is missing a value or duplicated.</li>
+<li><strong>Frequency:</strong> log<sub>10</sub> is applied, because the 21 bands from 200 to 20000 Hz are spaced by a nearly constant factor of 1.25 to 1.28.</li>
+<li><strong>Scaling:</strong> features are standardised, because their units and ranges differ and k-NN works on distances.</li>
+<li><strong>Correlated features:</strong> angle and displacement thickness are both kept although they correlate (0.79, dimensionless), so their importances must be read together.</li>
+<li><strong>Grouping:</strong> each run stays whole, because rows of one run are closely related and would leak information across a split.</li>
 </ul>
+<h2>3. Split, folds and metric</h2>
+<ul>
+<li><strong>Split:</strong> 20 % of the runs are drawn at random for the test set (random seed 0): 1187 training rows from 84 runs, 316 test rows from 22 runs, no run in both.</li>
+<li><strong>Folds:</strong> 5-fold cross-validation over whole training runs (seed 0), the same folds for every model.</li>
+<li><strong>Metric:</strong> mean absolute error (MAE), in dB.</li>
+</ul>
+<p>With rows instead of runs shuffled into the folds, the random forest would appear to have a cross-validation MAE of 1.276 dB instead of 2.013 dB. The run-wise value is the honest one for a new wind-tunnel condition.</p>
+<h2>4. Models and results</h2>
+<p>Every model is a pipeline: log<sub>10</sub> of frequency, standardisation, then the model. All steps are fitted on the training part of each fold only. The dummy always predicts the training mean. For k-NN, k was searched over 1, 2, 3, 5, 7, 10, 15, 20, 30, 50 and 100; for the random forest (300 trees), max_features over 1, 2, 3 and 5, and min_samples_leaf over 1, 3 and 5.</p>
+<table>
+<tr><th>Model</th><th>Chosen hyperparameters</th><th>CV MAE, mean &plusmn; sd (dB)</th><th>Test MAE (dB)</th></tr>
+<tr><td>Dummy (training mean)</td><td>none</td><td>5.669 &plusmn; 0.225</td><td>5.622</td></tr>
+<tr><td>Linear regression</td><td>none</td><td>3.774 &plusmn; 0.251</td><td>4.250</td></tr>
+<tr><td>k-nearest neighbours</td><td>k = 15</td><td>2.758 &plusmn; 0.312</td><td>2.745</td></tr>
+<tr><td><strong>Random forest</strong></td><td>max_features = 3, min_samples_leaf = 1</td><td><strong>2.013 &plusmn; 0.493</strong></td><td><strong>2.248</strong></td></tr>
+</table>
+<p><strong>Chosen model: random forest</strong>, because it has the lowest cross-validation MAE. The test set was evaluated once, after every choice was fixed. There the random forest beats k-NN in 17 of 22 runs (count) and linear regression in 20 of 22.</p>
+<h2>5. Diagnostics of the random forest</h2>
+<p>These use only the validation folds of the training runs, so the test set stays untouched.</p>
+<h3>Learning curve</h3>
+<figure>
+<img src="figures/ml_learning_curve.png" alt="Training and validation error of the random forest against the number of training runs">
+<figcaption>MAE (dB) against the number of training runs (count). Validation error falls from 4.083 dB at 7 runs to 2.013 dB at 67 runs; training error stays near 0.4 to 0.5 dB.</figcaption>
+</figure>
+<p>At full size the training MAE is 0.428 dB and the validation MAE 2.013 dB. This wide gap, still closing as runs are added, means the model is limited by variance: more wind-tunnel conditions should help.</p>
+<h3>Residuals</h3>
+<figure>
+<img src="figures/ml_residuals.png" alt="Residuals of the random forest against angle of attack">
+<figcaption>Residual, measured minus predicted (dB), against angle of attack (deg), validation folds. The spread grows with angle.</figcaption>
+</figure>
+<p>The mean residual is &minus;0.06 dB and its standard deviation 2.86 dB, so there is almost no overall bias. The spread is not constant: MAE is 1.24 dB up to 4 deg, 1.96 dB from 4 to 12 deg and 3.68 dB above 12 deg. The model also pulls extremes towards the middle: the quietest quarter of rows has a mean residual of &minus;1.82 dB (predicted too loud) and the loudest quarter +2.00 dB (predicted too quiet).</p>
+<h3>Permutation importance</h3>
+<figure>
+<img src="figures/ml_importance.png" alt="Permutation importance of the five features">
+<figcaption>Rise in validation MAE (dB) when one feature is shuffled, mean of 10 shuffles in each of 5 folds.</figcaption>
+</figure>
+<p>Frequency matters most (+4.46 dB), then displacement thickness (+2.41 dB) and chord length (+1.38 dB). Angle of attack (+0.46 dB) looks weak partly because displacement thickness carries much of the same information.</p>
+<h2>6. Claim and limitation</h2>
+<p><strong>Claim.</strong> Random forest predicts airfoil noise best of the three models: test MAE 2.248 dB, against 2.745 dB for k-NN and 4.250 dB for linear regression, on 22 unseen runs (count).</p>
+<p><strong>Limitation.</strong> All data come from NACA 0012 airfoils, so other shapes are untested. Predictions above 12 deg are also clearly less reliable.</p>
 </main>
 <footer>EEE213 course project &middot; Doğa Su Gençay</footer>
 </body>
